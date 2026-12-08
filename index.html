@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petualangan Membaca Al-Qur'an</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: #f1f8f3;
+  color: #254438;
+}
+
+header {
+  background: linear-gradient(135deg, #12634d, #31a47c);
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  color: #e3f7ec;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 15px #00000008;
+}
+
+.welcome h2 {
+  margin: 0 0 8px;
+  color: #17664f;
+}
+
+.welcome p {
+  color: #71847a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mascot {
+  font-size: 65px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 22px;
+  color: #18815f;
+}
+
+.stat span {
+  font-size: 12px;
+  color: #809087;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+nav button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #e2eee6;
+  color: #17664f;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+nav button.active {
+  background: #17664f;
+  color: white;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px #00000008;
+}
+
+h2 {
+  color: #17664f;
+  margin-top: 0;
+}
+
+.description {
+  color: #74857b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.verse {
+  background: #f0faf3;
+  border: 2px solid #dcefe2;
+  border-radius: 17px;
+  padding: 22px 15px;
+  margin: 13px 0;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.verse:hover,
+.verse.selected {
+  background: #dff5e6;
+  border-color: #299878;
+  transform: translateY(-2px);
+}
+
+.arabic {
+  font-family: "Noto Naskh Arabic", "Amiri",
+               "Times New Roman", serif;
+  font-size: 35px;
+  line-height: 2;
+  direction: rtl;
+  color: #173e32;
+}
+
+.verse small {
+  color: #71847a;
+}
+
+.verse-number {
+  display: inline-flex;
+  background: #1b805f;
+  color: white;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+button.action {
+  border: none;
+  background: #17664f;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 5px 3px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button.secondary {
+  background: #f4d66d;
+  color: #584617;
+}
+
+button.light {
+  background: #eaf5ed;
+  color: #17664f;
+}
+
+.reading-box {
+  background: #fff9e7;
+  border: 1px solid #f4e6b7;
+  padding: 17px;
+  border-radius: 15px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.reading-box h3 {
+  margin-top: 0;
+  color: #82641c;
+}
+
+.game-options {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.option {
+  background: #f1f8f3;
+  border: 2px solid #dcebe1;
+  border-radius: 13px;
+  padding: 14px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.option:hover {
+  border-color: #299878;
+  background: #e5f5e9;
+}
+
+.option .arabic {
+  font-size: 25px;
+}
+
+.feedback {
+  min-height: 25px;
+  margin: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.progress {
+  height: 12px;
+  background: #e4eee7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  width: 0%;
+  background: #299878;
+  transition: .3s;
+}
+
+.sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 18px 0;
+  min-height: 65px;
+  padding: 12px;
+  background: #f5faf6;
+  border-radius: 15px;
+}
+
+.sequence button {
+  background: #dff3e5;
+  color: #17664f;
+  border: 1px solid #b8ddc5;
+  padding: 10px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sequence .arabic {
+  font-size: 24px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #829187;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .welcome {
+    align-items: flex-start;
+  }
+
+  .mascot {
+    font-size: 48px;
+  }
+
+  .arabic {
+    font-size: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌙 Petualangan Membaca Al-Qur'an</h1>
+  <p>Belajar membaca ayat dengan menyenangkan</p>
+</header>
+
+<div class="container">
+
+  <div class="welcome">
+    <div>
+      <h2>Assalamu'alaikum! 👋</h2>
+      <p>
+        Ayo belajar membaca Al-Qur'an.
+        Pilih ayat, amati bacaannya, dan selesaikan tantangan!
+      </p>
+    </div>
+    <div class="mascot">🕌</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="readCount">0</strong>
+      <span>Ayat dipelajari</span>
+    </div>
+
+    <div class="stat">
+      <strong id="correctCount">0</strong>
+      <span>Jawaban benar</span>
+    </div>
+
+    <div class="stat">
+      <strong>1</strong>
+      <span>Surah tersedia</span>
+    </div>
+  </div>
+
+  <nav>
+    <button class="active" onclick="showSection('Membaca',this)">
+      📖 Membaca
+    </button>
+
+    <button onclick="showSection('latihan',this)">
+      ✏️ Latihan
+    </button>
+
+    <button onclick="showSection('susun',this)">
+      🧩 Susun Ayat
+    </button>
+
+    <button onclick="showSection('evaluasi',this)">
+      🏆 Evaluasi
+    </button>
+  </nav>
+
+  <!-- BELAJAR -->
+
+  <section id="belajar" class="section active">
+
+    <div class="card">
+      
+<h2 id="surahTitle">📖 Surah Al-Fatihah</h2>
+
+<select id="surahSelect" onchange="changeSurah(this.value)"
+style="padding:12px;border-radius:10px;border:1px solid #cbded0;
+width:100%;margin:10px 0;font-size:15px;">
+
+  <option value="fatihah">Surah Al-Fatihah</option>
+  <option value="annaba">Surah An-Naba</option>
+
+</select>
+
+
+      <p class="description">
+        Mari membaca Surah Al-Fatihah ayat demi ayat.
+        Sentuh salah satu ayat untuk mempelajarinya.
+      </p>
+
+      <div id="verseList"></div>
+
+      <div class="reading-box" id="readingDetail">
+        <h3>✨ Ayo Membaca!</h3>
+        <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <p>Pilih ayat untuk mulai belajar.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- LATIHAN -->
+
+  <section id="latihan" class="section">
+
+    <div class="card">
+      <h2>✏️ Latihan Mengenali Ayat</h2>
+
+      <p class="description">
+        Perhatikan potongan ayat berikut.
+        Pilih nomor ayat yang sesuai.
+      </p>
+
+      <div class="quiz" style="text-align:center;background:#f0faf3;padding:20px;border-radius:17px">
+        <div class="arabic" id="questionVerse"></div>
+
+        <div class="game-options" id="questionOptions"></div>
+
+        <div class="feedback" id="quizFeedback"></div>
+
+        <button class="action secondary" onclick="newQuiz()">
+          Soal Berikutnya →
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SUSUN AYAT -->
+
+  <section id="susun" class="section">
+
+    <div class="card">
+      <h2>🧩 Permainan Susun Ayat</h2>
+
+      <p class="description">
+        Pilih potongan ayat sesuai urutan yang benar.
+        Susun dari awal hingga akhir.
+      </p>
+
+      <div class="reading-box">
+        <h3>Urutkan potongan ayat!</h3>
+        <div id="targetVerse" class="arabic"></div>
+      </div>
+
+      <p><b>Susunan pilihanmu:</b></p>
+      <div class="sequence" id="selectedPieces"></div>
+
+      <p><b>Pilih potongan:</b></p>
+      <div class="sequence" id="availablePieces"></div>
+
+      <div class="feedback" id="sequenceFeedback"></div>
+
+      <button class="action" onclick="checkSequence()">
+        Periksa Jawaban
+      </button>
+
+      <button class="action light" onclick="resetSequence()">
+        Ulangi
+      </button>
+    </div>
+
+  </section>
+
+  <!-- EVALUASI -->
+
+  <section id="evaluasi" class="section">
+
+    <div class="card">
+      <h2>🏆 Perkembangan Belajarku</h2>
+
+      <p class="description">
+        Terus berlatih membaca bersama guru.
+        Setiap langkah kecil adalah kemajuan!
+      </p>
+
+      <h3 id="progressText">0 dari 7 ayat dipelajari</h3>
+
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="reading-box">
+        <div style="font-size:45px">🌟</div>
+        <h3>Semangat Belajar!</h3>
+        <p>
+          Bacalah setiap ayat dengan tartil,
+          perhatikan makhraj dan panjang pendeknya.
+        </p>
+      </div>
+
+      <button class="action" onclick="showSection('belajar',document.querySelector('nav button'))">
+        Kembali Belajar
+      </button>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  Media Interaktif Belajar Membaca Al-Qur'an<br>
+  Pendamping pembelajaran dengan metode Tilawati
+</footer>
+
+<script>
+
+// DATA SURAH AL-FATIHAH
+// Basmalah ditampilkan sebagai pembuka.
+// Penomoran ayat mengikuti mushaf yang digunakan.
+
+const fatihahVerses = [
+  {
+    number: 1,
+    arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    meaning: "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang."
+  },
+  {
+    number: 2,
+    arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+    meaning: "Segala puji bagi Allah, Tuhan seluruh alam."
+  },
+  {
+    number: 3,
+    arabic: "الرَّحْمَٰنِ الرَّحِيمِ",
+    meaning: "Yang Maha Pengasih, Maha Penyayang."
+  },
+  {
+    number: 4,
+    arabic: "مَالِكِ يَوْمِ الدِّينِ",
+    meaning: "Pemilik hari pembalasan."
+  },
+  {
+    number: 5,
+    arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+    meaning: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan."
+  },
+  {
+    number: 6,
+    arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+    meaning: "Tunjukilah kami jalan yang lurus."
+  },
+  {
+    number: 7,
+    arabic: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+    meaning: "Yaitu jalan orang-orang yang telah Engkau beri nikmat."
+  }
+];
+
+let learned = new Set();
+let correct = 0;
+let currentQuestion = 0;
+let selectedPieces = [];
+let availablePieces = [];
+
+const anNabaVerses = [
+  {number:1, arabic:"عَمَّ يَتَسَاءَلُونَ"},
+  {number:2, arabic:"عَنِ النَّبَإِ الْعَظِيمِ"},
+  {number:3, arabic:"الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ"},
+  {number:4, arabic:"كَلَّا سَيَعْلَمُونَ"},
+  {number:5, arabic:"ثُمَّ كَلَّا سَيَعْلَمُونَ"},
+  {number:6, arabic:"أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا"},
+  {number:7, arabic:"وَالْجِبَالَ أَوْتَادًا"},
+  {number:8, arabic:"وَخَلَقْنَاكُمْ أَزْوَاجًا"},
+  {number:9, arabic:"وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا"},
+  {number:10, arabic:"وَجَعَلْنَا اللَّيْلَ لِبَاسًا"},
+  {number:11, arabic:"وَجَعَلْنَا النَّهَارَ مَعَاشًا"},
+  {number:12, arabic:"وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا"},
+  {number:13, arabic:"وَجَعَلْنَا سِرَاجًا وَهَّاجًا"},
+  {number:14, arabic:"وَأَنْزَلْنَا مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا"},
+  {number:15, arabic:"لِنُخْرِجَ بِهِ حَبًّا وَنَبَاتًا"},
+  {number:16, arabic:"وَجَنَّاتٍ أَلْفَافًا"},
+  {number:17, arabic:"إِنَّ يَوْمَ الْفَصْلِ كَانَ مِيقَاتًا"},
+  {number:18, arabic:"يَوْمَ يُنْفَخُ فِي الصُّورِ فَتَأْتُونَ أَفْوَاجًا"},
+  {number:19, arabic:"وَفُتِحَتِ السَّمَاءُ فَكَانَتْ أَبْوَابًا"},
+  {number:20, arabic:"وَسُيِّرَتِ الْجِبَالُ فَكَانَتْ سَرَابًا"},
+  {number:21, arabic:"إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا"},
+  {number:22, arabic:"لِلطَّاغِينَ مَآبًا"},
+  {number:23, arabic:"لَابِثِينَ فِيهَا أَحْقَابًا"},
+  {number:24, arabic:"لَا يَذُوقُونَ فِيهَا بَرْدًا وَلَا شَرَابًا"},
+  {number:25, arabic:"إِلَّا حَمِيمًا وَغَسَّاقًا"},
+  {number:26, arabic:"جَزَاءً وِفَاقًا"},
+  {number:27, arabic:"إِنَّهُمْ كَانُوا لَا يَرْجُونَ حِسَابًا"},
+  {number:28, arabic:"وَكَذَّبُوا بِآيَاتِنَا كِذَّابًا"},
+  {number:29, arabic:"وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ كِتَابًا"},
+  {number:30, arabic:"فَذُوقُوا فَلَنْ نَزِيدَكُمْ إِلَّا عَذَابًا"},
+  {number:31, arabic:"إِنَّ لِلْمُتَّقِينَ مَفَازًا"},
+  {number:32, arabic:"حَدَائِقَ وَأَعْنَابًا"},
+  {number:33, arabic:"وَكَوَاعِبَ أَتْرَابًا"},
+  {number:34, arabic:"وَكَأْسًا دِهَاقًا"},
+  {number:35, arabic:"لَا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا كِذَّابًا"},
+  {number:36, arabic:"جَزَاءً مِنْ رَبِّكَ عَطَاءً حِسَابًا"},
+  {number:37, arabic:"رَبِّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الرَّحْمَٰنِ لَا يَمْلِكُونَ مِنْهُ خِطَابًا"},
+  {number:38, arabic:"يَوْمَ يَقُومُ الرُّوحُ وَالْمَلَائِكَةُ صَفًّا لَا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ الرَّحْمَٰنُ وَقَالَ صَوَابًا"},
+  {number:39, arabic:"ذَٰلِكَ الْيَوْمُ الْحَقُّ فَمَنْ شَاءَ اتَّخَذَ إِلَىٰ رَبِّهِ مَآبًا"},
+  {number:40, arabic:"إِنَّا أَنْذَرْنَاكُمْ عَذَابًا قَرِيبًا يَوْمَ يَنْظُرُ الْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُولُ الْكَافِرُ يَا لَيْتَنِي كُنْتُ تُرَابًا"}
+];
+
+// Surah yang sedang dipelajari
+let verses = fatihahVerses;
+let activeSurah = "fatihah";
+
+// NAVIGASI
+
+function showSection(id,button) {
+
+  document.querySelectorAll(".section")
+    .forEach(section => section.classList.remove("active"));
+
+  document.querySelectorAll("nav button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  document.getElementById(id).classList.add("active");
+
+  if(button) button.classList.add("active");
+
+  if(id === "latihan") newQuiz();
+
+  if(id === "susun") resetSequence();
+}
+
+function changeSurah(name) {
+
+  activeSurah = name;
+
+  if (name === "annaba") {
+    verses = anNabaVerses;
+    document.getElementById("surahTitle").textContent =
+      "📖 Surah An-Naba";
+  } else {
+    verses = fatihahVerses;
+    document.getElementById("surahTitle").textContent =
+      "📖 Surah Al-Fatihah";
+  }
+
+  // Reset progres untuk surah yang dipilih
+  learned = new Set();
+
+  // Tampilkan materi baru
+  renderVerses();
+
+  document.getElementById("readingDetail").innerHTML = `
+    <h3>✨ Ayo Membaca!</h3>
+    <p>Pilih ayat untuk mulai belajar.</p>
+  `;
+
+  updateProgress();
+  newQuiz();
+  resetSequence();
+}
+
+
+// MENAMPILKAN AYAT
+
+function renderVerses() {
+
+  const list = document.getElementById("verseList");
+
+  list.innerHTML = "";
+
+  verses.forEach((verse,index) => {
+
+    const item = document.createElement("div");
+
+    item.className = "verse";
+
+    item.innerHTML = `
+      <div class="verse-number">${verse.number}</div>
+      <div class="arabic">${verse.arabic}</div>
+      <small>Ayat ${verse.number}</small>
+    `;
+
+    item.onclick = () => selectVerse(index,item);
+
+    list.appendChild(item);
+
+  });
+
+}
+
+// MEMILIH AYAT
+
+function selectVerse(index,item) {
+
+  const verse = verses[index];
+
+  document.querySelectorAll(".verse")
+    .forEach(v => v.classList.remove("selected"));
+
+  item.classList.add("selected");
+
+  learned.add(index);
+
+  document.getElementById("readingDetail").innerHTML = `
+    <h3>✨ Ayat ${verse.number}</h3>
+
+    <div class="arabic">${verse.arabic}</div>
+
+    <p>${verse.meaning || "Amati ayat dan bacalah bersama bimbingan guru."}</p>
+
+    <p>
+      Bacalah ayat ini secara perlahan.
+      Perhatikan makhraj, sifat huruf, dan panjang pendek bacaan
+      bersama guru.
+    </p>
+
+    <button class="action" onclick="markCompleted(${index})">
+      ✓ Tandai Selesai
+    </button>
+  `;
+
+  updateProgress();
+
+}
+
+function markCompleted(index) {
+
+  learned.add(index);
+
+  updateProgress();
+
+  alert("Masyaallah! Kamu sudah menandai ayat ini selesai dipelajari.");
+
+}
+
+// KUIS
+
+function newQuiz() {
+
+  currentQuestion = Math.floor(Math.random() * verses.length);
+
+  const verse = verses[currentQuestion];
+
+  document.getElementById("questionVerse").textContent = verse.arabic;
+
+  document.getElementById("quizFeedback").textContent = "";
+
+  let options = new Set([currentQuestion]);
+
+  while(options.size < 4) {
+    options.add(Math.floor(Math.random() * verses.length));
+  }
+
+  const shuffled = [...options].sort(() => Math.random() - 0.5);
+
+  const container = document.getElementById("questionOptions");
+
+  container.innerHTML = "";
+
+  shuffled.forEach(index => {
+
+    const button = document.createElement("button");
+
+    button.className = "option";
+
+    button.textContent = "Ayat " + verses[index].number;
+
+    button.onclick = () => checkQuiz(index,button);
+
+    container.appendChild(button);
+
+  });
+
+}
+
+function checkQuiz(index,button) {
+
+  if(button.dataset.answered) return;
+
+  document.querySelectorAll(".option")
+    .forEach(option => option.dataset.answered = "true");
+
+  if(index === currentQuestion) {
+
+    button.style.background = "#d9f5e2";
+    button.style.borderColor = "#26956b";
+
+    document.getElementById("quizFeedback").textContent =
+      "Masyaallah! Jawabanmu benar 🌟";
+
+    correct++;
+
+    document.getElementById("correctCount").textContent = correct;
+
+  } else {
+
+    button.style.background = "#ffe5e2";
+    button.style.borderColor = "#d87970";
+
+    document.getElementById("quizFeedback").textContent =
+      "Belum tepat. Perhatikan kembali ayatnya, ya!";
+
+  }
+
+}
+
+// PERMAINAN SUSUN AYAT
+
+function resetSequence() {
+
+  const index = Math.floor(Math.random() * verses.length);
+
+  const verse = verses[index];
+
+  // Potongan dibuat berdasarkan kata.
+  // Tanda baca Arab tetap mengikuti teks sumber.
+
+  availablePieces = verse.arabic.split(" ").reverse();
+  selectedPieces = [];
+
+  document.getElementById("targetVerse").textContent =
+    "Ayat " + verse.number;
+
+  document.getElementById("sequenceFeedback").textContent = "";
+
+  renderPieces();
+
+  window.currentSequence = verse.arabic.split(" ");
+}
+
+function renderPieces() {
+
+  const selected = document.getElementById("selectedPieces");
+  const available = document.getElementById("availablePieces");
+
+  selected.innerHTML = "";
+  available.innerHTML = "";
+
+  selectedPieces.forEach((piece,index) => {
+
+    const button = document.createElement("button");
+
+    button.innerHTML = `<span class="arabic">${piece}</span>`;
+
+    button.onclick = () => {
+
+      availablePieces.push(piece);
+      selectedPieces.splice(index,1);
+
+      renderPieces();
+
+    };
+
+    selected.appendChild(button);
+
+  });
+
+  availablePieces.forEach((piece,index) => {
+
+    const button = document.createElement("button");
+
+    button.innerHTML = `<span class="arabic">${piece}</span>`;
+
+    button.onclick = () => {
+
+      selectedPieces.push(piece);
+      availablePieces.splice(index,1);
+
+      renderPieces();
+
+    };
+
+    available.appendChild(button);
+
+  });
+
+}
+
+function checkSequence() {
+
+  const answer = selectedPieces.join(" ");
+
+  availablePieces = verse.arabic.split(" ").sort(() => Math.random() - 0.5);
+
+  if(answer === correctAnswer) {
+
+    document.getElementById("sequenceFeedback").textContent =
+      "Hebat! Susunan ayatmu benar 🎉";
+
+  } else {
+
+    document.getElementById("sequenceFeedback").textContent =
+      "Belum tepat. Coba perhatikan urutannya kembali.";
+
+  }
+
+}
+
+// PROGRES
+
+function updateProgress() {
+
+  document.getElementById("readCount").textContent =
+    learned.size;
+
+  document.getElementById("progressText").textContent =
+    learned.size + " dari " + verses.length + " ayat dipelajari";
+
+  document.getElementById("progressBar").style.width =
+    (learned.size / verses.length * 100) + "%";
+
+}
+
+// MULAI
+
+renderVerses();
+newQuiz();
+resetSequence();
+updateProgress();
+
+</script>
+
+</body>
+</html>
